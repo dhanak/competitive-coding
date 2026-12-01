@@ -1,0 +1,12 @@
+name = "aoc2026"
+uuid = "6c22fb7f-888c-4dae-ae29-6e16b91b8e01"
+version = "0.1.0"
+authors = ["David Hanak <dhanak@gmail.com>"]
+
+[deps]
+MacroTools = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
+StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+
+[compat]
+MacroTools = "0.5.17"
+StatsBase = "0.34.14"
