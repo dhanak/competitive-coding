@@ -2,7 +2,7 @@ using Test: @testset, @test
 
 using aoc2026
 
-test = """
+const test = """
 """
 
 function parse_input(lines::AbstractVector{<:AbstractString})
