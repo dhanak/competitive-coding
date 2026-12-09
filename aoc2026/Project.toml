@@ -8,9 +8,11 @@ Combinatorics = "861a8166-3701-5b0c-9a16-15d98fcdc6aa"
 Graphs = "86223c79-3864-5bf0-83f7-82e725a168b6"
 MacroTools = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+UnionFind = "99c6138d-4661-531e-8606-19bf1ec96588"
 
 [compat]
 Combinatorics = "1.1.0"
 Graphs = "1.15.0"
 MacroTools = "0.5.17"
 StatsBase = "0.34.14"
+UnionFind = "0.1.0"

@@ -51,6 +51,10 @@ function Base.convert(
     return mapreduce(collect, hcat, lines) |> permutedims
 end
 
+function Base.convert(::Type{String}, M::Matrix{Char})::String
+    return join(join.(eachrow(M)), '\n')
+end
+
 function Base.findall(
         needle::AbstractMatrix,
         haystack::AbstractMatrix;
