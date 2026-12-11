@@ -12,6 +12,8 @@ export
     grow,
     grow_poly,
     intersection,
+    is_intervals,
+    merge_intervals!,
     neighbors4,
     neighbors8,
     norm,
@@ -139,6 +141,38 @@ function add_interval!(intervals::AbstractVector, (a, b))
         end
     end
     return push!(intervals, a => b)
+end
+
+function merge_intervals!(ab::AbstractVector, cd::AbstractVector)
+    isempty(cd) && return ab
+
+    i = 1
+    j = 1
+    (c, d) = cd[j]
+    while i <= length(ab)
+        (a, b) = ab[i]
+        if d < a - 1
+            insert!(ab, i, c => d)
+            i += 1
+            j += 1
+            j > length(cd) && return ab
+            (c, d) = cd[j]
+        elseif c <= b + 1
+            (c, d) = min(a, c) => max(b, d)
+            deleteat!(ab, i)
+        else
+            i += 1
+        end
+    end
+
+    return append!(ab, add_interval!(cd[(j + 1):end], c => d))
+end
+
+function is_intervals(intervals::AbstractVector)::Bool
+    all(Base.splat(<=), intervals) || return false
+    return map(intervals[1:(end - 1)], intervals[2:end]) do (_, b), (c, _)
+        return (b + 1 < c)
+    end |> all
 end
 
 cross((x1, y1), (x2, y2)) = x1 * y2 - x2 * y1
